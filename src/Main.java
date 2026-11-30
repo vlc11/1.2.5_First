@@ -1,9 +1,31 @@
 public class Main {
-    public static void main(String[] args) {
-        System.out.println(getAgeDiff((byte)2, (byte)5));
+
+    public static class Box<T> {
+        private T object;
+
+        public static <T > Box < T > getBox() {
+            return new Box<>();
     }
 
-    public static byte getAgeDiff(byte age1, byte age2) {
-        return (byte) Math.abs(age1 - age2);
+        public T get () {
+        return object;
+    }
+
+        public void put (T object) {
+        this.object = object;
+        }
+    }
+
+    public static void main(String[] args) {
+        Box<String> box = Box.getBox();
+        box.put("Vlad");
+        System.out.println(box.get());
+
+        Box<Integer> intBox = Box.getBox();
+        intBox.put(72);
+        System.out.println(intBox.get());
+
+        Box<String> empty = Box.getBox();
+        System.out.println(empty.get());
     }
 }
