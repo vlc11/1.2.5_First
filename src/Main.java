@@ -1,9 +1,21 @@
 public class Main {
-    public static void main(String[] args) {
-        System.out.println(getAgeDiff((byte)2, (byte)5));
+
+    @FunctionalInterface
+    public interface NumberGenerator<T extends Number> {
+        boolean cond(T arg);
     }
 
-    public static byte getAgeDiff(byte age1, byte age2) {
-        return (byte) Math.abs(age1 - age2);
+    public static NumberGenerator<? super Number> getGenerator() {
+        return arg -> arg.intValue() > 0;
+    }
+
+    public static void main(String[] args) {
+        NumberGenerator<? super Number> generator = getGenerator();
+
+        System.out.println(generator.cond(1));
+        System.out.println(generator.cond(6));
+        System.out.println(generator.cond(0));
+        System.out.println(generator.cond(-5));
+        System.out.println(generator.cond(-8));
     }
 }
