@@ -1,9 +1,15 @@
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 public class Main {
-    public static void main(String[] args) {
-        System.out.println(getAgeDiff((byte)2, (byte)5));
+
+    public static String buildRequestBody(String name, String job) throws Exception {
+        CreateUserRequest request = new CreateUserRequest(name, job);
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.writeValueAsString(request);
     }
 
-    public static byte getAgeDiff(byte age1, byte age2) {
-        return (byte) Math.abs(age1 - age2);
+    public static void main(String[] args) throws Exception {
+        String json = buildRequestBody("Anna", "QA Engineer");
+        System.out.println(json);
     }
 }
