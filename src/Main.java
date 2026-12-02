@@ -1,9 +1,17 @@
+import java.util.function.UnaryOperator;
+
 public class Main {
-    public static void main(String[] args) {
-        System.out.println(getAgeDiff((byte)2, (byte)5));
+
+    public UnaryOperator<Integer> sqrt() {
+        return x -> x * x;
     }
 
-    public static byte getAgeDiff(byte age1, byte age2) {
-        return (byte) Math.abs(age1 - age2);
+    public static void main(String[] args) {
+        Main m = new Main();
+        UnaryOperator<Integer> op = m.sqrt();
+
+        System.out.println(op.apply(5));
+        System.out.println(op.apply(3));
+        System.out.println(op.apply(0));
     }
 }
